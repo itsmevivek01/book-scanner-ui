@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TextBooks</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>TextBook Scanning</h2>
+
+    <!-- Department Dropdown -->
+    <label>Department</label>
+    <select>
+      <option>Select Department</option>
+      <option>CSE</option>
+      <option>ECE</option>
+      <option>EEE</option>
+    </select>
+
+    <!-- Scanned PDFs -->
+    <div class="section">
+      <h3>Scanned PDFs</h3>
+      <ul>
+        <li>Digital Electronics.pdf</li>
+        <li>Signals and Systems.pdf</li>
+      </ul>
+    </div>
+
+    <!-- New Scan -->
+    <div class="section">
+      <h3>New Book Scan</h3>
+
+      <input type="number" placeholder="Enter page number" id="pageNo">
+      <button onclick="startScan()">Start Scan</button>
+
+      <p id="scanStatus"></p>
+    </div>
+  </div>
+
+  <script>
+    function startScan() {
+      const page = document.getElementById("pageNo").value;
+
+      if (page) {
+        document.getElementById("scanStatus").innerText =
+          "Scanning started from page " + page;
+      } else {
+        document.getElementById("scanStatus").innerText =
+          "Please enter page number";
+      }
+    }
+  </script>
+
+</body>
+</html>
